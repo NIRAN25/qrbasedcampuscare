@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCare — Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- BACKGROUND ORBS -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <div class="left-content">
+                <div class="brand">
+                    <i class="fa-solid fa-building-columns"></i>
+                    Campus<em>Care</em>
+                </div>
+                <h1>Welcome<br>Back.</h1>
+                <p>Your smart gateway to campus<br>issue reporting and resolution.</p>
+                <div class="left-stats">
+                    <div class="l-stat">
+                        <span class="l-num">1200+</span>
+                        <span>Issues Resolved</span>
+                    </div>
+                    <div class="l-stat">
+                        <span class="l-num">98%</span>
+                        <span>Satisfaction</span>
+                    </div>
+                    <div class="l-stat">
+                        <span class="l-num">24/7</span>
+                        <span>Support</span>
+                    </div>
+                </div>
+                <a href="index.html" class="back-home">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+            <div class="login-box">
+
+                <!-- TAB SWITCHER -->
+                <div class="top-bar">
+                    <span id="studentTab" class="tab active" onclick="showStudentLogin()">
+                        <i class="fa-solid fa-user-graduate"></i> Student
+                    </span>
+                    <span id="adminTab" class="tab" onclick="showAdminLogin()">
+                        <i class="fa-solid fa-user-shield"></i> Admin
+                    </span>
+                </div>
+
+                <div class="login-header">
+                    <h2 id="formTitle">Student Login</h2>
+                    <p id="formSubtitle">Access your campus dashboard</p>
+                </div>
+
+                <!-- STUDENT LOGIN FORM — BUG FIX: Removed duplicate method="POST" attribute -->
+                <div id="studentForm">
+                    <form action="php/login.php" method="POST" onsubmit="return loginUser()">
+
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" name="email" id="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Password</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                                <span class="toggle-pw" onclick="togglePassword('password', this)">
+                                    <i class="fa-solid fa-eye"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="forgot">Forgot Password?</p>
+
+                        <button type="submit" class="submit-btn">
+                            <span>Log In</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </form>
+
+                    <p class="signup-text">
+                        Don't have an account?
+                        <a href="signup.html">Sign Up</a>
+                    </p>
+                </div>
+
+                <!-- ADMIN LOGIN FORM -->
+                <div id="adminForm" style="display:none;">
+                    <form action="php/admin_login.php" method="POST" onsubmit="return adminLogin()">
+
+                        <div class="input-group">
+                            <label>Admin Email</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" name="adminEmail" id="adminEmail" placeholder="Enter admin email" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Password</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" name="adminPassword" id="adminPassword" placeholder="Enter password" required>
+                                <span class="toggle-pw" onclick="togglePassword('adminPassword', this)">
+                                    <i class="fa-solid fa-eye"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <span>Admin Login</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursorFollower');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                follower.style.left = e.clientX + 'px';
+                follower.style.top = e.clientY + 'px';
+            }, 80);
+        });
+
+        function togglePassword(id, btn) {
+            const input = document.getElementById(id);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+    </script>
+</body>
+</html>

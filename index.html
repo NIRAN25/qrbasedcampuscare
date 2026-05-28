@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusCare — Campus Issue Reporting System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- CURSOR -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-building-columns"></i></span>
+            <span class="logo-text">Campus<em>Care</em></span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#stats" class="nav-link">Stats</a></li>
+                <li><a href="#features" class="nav-link">Departments</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="login.html" class="nav-cta">Get Started</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="grid-overlay"></div>
+        </div>
+
+        <div class="hero-content" data-animate>
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Smart Digital Platform
+            </div>
+            <h1 class="hero-title">
+                Modern Campus<br>
+                <em>Issue Reporting</em><br>
+                System
+            </h1>
+            <p class="hero-desc">
+                Easily report hostel, classroom, lab, transport,
+                infrastructure and technical issues with a smart
+                digital platform built for modern campuses.
+            </p>
+            <div class="hero-buttons">
+                <a href="login.html" class="primary-btn">
+                    <span>Login to Portal</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#features" class="secondary-btn">
+                    <span>Explore Features</span>
+                </a>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-item"><span class="trust-num">1200+</span><span>Issues Resolved</span></div>
+                <div class="trust-divider"></div>
+                <div class="trust-item"><span class="trust-num">98%</span><span>Satisfaction</span></div>
+                <div class="trust-divider"></div>
+                <div class="trust-item"><span class="trust-num">15+</span><span>Departments</span></div>
+            </div>
+        </div>
+
+        <div class="hero-visual" data-animate-delay="200">
+            <div class="hero-card floating">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="Campus" class="hero-img">
+                <div class="hero-card-overlay">
+                    <div class="status-pill">
+                        <span class="pulse-dot"></span>
+                        Live Monitoring Active
+                    </div>
+                </div>
+            </div>
+            <div class="floating-stat stat-1">
+                <i class="fa-solid fa-check-circle"></i>
+                <div>
+                    <strong>24 Resolved</strong>
+                    <small>This week</small>
+                </div>
+            </div>
+            <div class="floating-stat stat-2">
+                <i class="fa-solid fa-bolt"></i>
+                <div>
+                    <strong>Fast Response</strong>
+                    <small>Avg. 2 hrs</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="section-header" data-animate>
+            <span class="section-tag">Why Choose Us</span>
+            <h2>Why Choose <em>CampusCare?</em></h2>
+            <p>Everything you need to manage and resolve campus issues efficiently.</p>
+        </div>
+        <div class="feature-container">
+            <div class="card" data-animate>
+                <div class="card-icon-wrap">
+                    <i class="fa-solid fa-bug"></i>
+                </div>
+                <h3>Easy Reporting</h3>
+                <p>Students can quickly submit complaints with category and image support.</p>
+                <div class="card-line"></div>
+            </div>
+            <div class="card" data-animate>
+                <div class="card-icon-wrap">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <h3>Live Tracking</h3>
+                <p>Track issue progress in real time and receive updates instantly.</p>
+                <div class="card-line"></div>
+            </div>
+            <div class="card" data-animate>
+                <div class="card-icon-wrap">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>Department Access</h3>
+                <p>Complaints are automatically forwarded to the correct department.</p>
+                <div class="card-line"></div>
+            </div>
+            <div class="card" data-animate>
+                <div class="card-icon-wrap">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>Secure Platform</h3>
+                <p>Safe and secure complaint handling with protected user data.</p>
+                <div class="card-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" id="stats">
+        <div class="stats-bg">
+            <div class="orb orb-4"></div>
+        </div>
+        <div class="stat-box" data-animate data-count="1200">
+            <h2 class="counter">0</h2>
+            <p>Issues Solved</p>
+        </div>
+        <div class="stat-box" data-animate>
+            <h2>24/7</h2>
+            <p>Support Available</p>
+        </div>
+        <div class="stat-box" data-animate data-count="98">
+            <h2 class="counter">0</h2>
+            <p>User Satisfaction</p>
+        </div>
+        <div class="stat-box" data-animate data-count="15">
+            <h2 class="counter">0</h2>
+            <p>Departments Connected</p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="contact-inner" data-animate>
+            <span class="section-tag">Reach Out</span>
+            <h2>Contact <em>Us</em></h2>
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <p>support@campuscare.com</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <strong>Phone</strong>
+                        <p>+91 98765 43210</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <i class="fa-solid fa-building-columns"></i>
+                Campus<em>Care</em>
+            </div>
+            <p>© 2026 CampusCare | Smart Campus Solution</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursorFollower');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                follower.style.left = e.clientX + 'px';
+                follower.style.top = e.clientY + 'px';
+            }, 80);
+        });
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Intersection Observer
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    // Counter animation
+                    const counter = e.target.querySelector('.counter');
+                    const target = parseInt(e.target.dataset.count);
+                    if (counter && target) {
+                        let start = 0;
+                        const step = Math.ceil(target / 60);
+                        const timer = setInterval(() => {
+                            start += step;
+                            if (start >= target) { counter.textContent = target + (target === 98 ? '%' : '+'); clearInterval(timer); }
+                            else counter.textContent = start + (target === 98 ? '%' : '+');
+                        }, 20);
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

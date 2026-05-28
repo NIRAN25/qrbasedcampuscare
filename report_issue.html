@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusCare — Report Issue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.12);
+    --dark: #0a0a0f;
+    --dark-2: #0f0f1a;
+    --surface: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.08);
+    --border-gold: rgba(201,168,76,0.25);
+    --text: #f0ede8;
+    --text-dim: rgba(240,237,232,0.5);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--dark);color:var(--text);font-family:var(--font-body);min-height:100vh;cursor:none;}
+
+.cursor{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cursor-follower{width:32px;height:32px;border:1px solid rgba(201,168,76,0.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.1s ease;}
+
+.bg-orbs{position:fixed;inset:0;z-index:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;}
+.orb-1{width:500px;height:500px;background:radial-gradient(var(--gold),transparent);top:-100px;right:-100px;}
+.orb-2{width:350px;height:350px;background:radial-gradient(#6366f1,transparent);bottom:-100px;left:10%;}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);background-size:60px 60px;}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 6%;background:rgba(10,10,15,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-gold);}
+.logo-text{font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--text);}
+.logo-text em{color:var(--gold);font-style:italic;}
+.back-btn{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);color:var(--text-dim);padding:10px 20px;border-radius:50px;text-decoration:none;font-size:0.85rem;transition:all 0.3s;}
+.back-btn:hover{border-color:var(--border-gold);color:var(--gold);}
+
+/* MAIN */
+.main-container{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;padding:60px 20px;min-height:calc(100vh - 70px);}
+.report-card{width:100%;max-width:560px;background:rgba(15,15,26,0.92);border:1px solid var(--border-gold);border-radius:24px;padding:44px 40px;box-shadow:0 30px 80px rgba(0,0,0,0.6);animation:slideUp 0.6s ease both;}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.card-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-dim);border:1px solid var(--border-gold);padding:7px 16px;border-radius:50px;font-size:0.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+.report-card h2{font-family:var(--font-display);font-size:2.2rem;font-weight:600;margin-bottom:8px;}
+.report-card>p{color:var(--text-dim);margin-bottom:32px;line-height:1.65;font-size:0.93rem;}
+
+form{display:flex;flex-direction:column;gap:20px;}
+.field-group label{display:block;font-size:0.78rem;font-weight:600;margin-bottom:8px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;}
+.input-wrap{position:relative;display:flex;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:border-color 0.3s;}
+.input-wrap:focus-within{border-color:var(--gold);background:rgba(201,168,76,0.05);}
+.input-wrap i{color:var(--text-dim);font-size:0.88rem;padding:0 14px;flex-shrink:0;}
+
+select,textarea,.file-input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:var(--font-body);font-size:0.93rem;padding:15px 14px 15px 0;}
+select option{background:#1a1a2e;color:var(--text);}
+textarea{resize:none;min-height:120px;padding:15px;}
+.file-input{cursor:pointer;padding:12px 14px 12px 0;}
+.file-input::file-selector-button{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#0a0a0f;border:none;padding:8px 14px;border-radius:8px;margin-right:12px;cursor:pointer;font-weight:600;font-size:0.82rem;font-family:var(--font-body);}
+.file-input::file-selector-button:hover{opacity:0.85;}
+
+/* PREVIEW */
+.preview-container{display:none;margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--border-gold);}
+.preview-container img{width:100%;max-height:220px;object-fit:cover;display:block;}
+
+/* BUTTONS */
+.btn-group{display:flex;gap:12px;margin-top:8px;}
+.submit-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#0a0a0f;border:none;padding:16px;border-radius:13px;font-family:var(--font-body);font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 24px rgba(201,168,76,0.3);}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(201,168,76,0.5);}
+.go-back-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);color:var(--text-dim);border:1px solid var(--border);padding:16px;border-radius:13px;font-family:var(--font-body);font-size:0.95rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.3s;}
+.go-back-btn:hover{border-color:var(--border-gold);color:var(--text);}
+
+@media(max-width:600px){.report-card{padding:28px 22px;}.btn-group{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo-text">Campus<em>Care</em></div>
+    <a href="dashboard.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+</nav>
+
+<div class="main-container">
+    <div class="report-card">
+
+        <div class="card-badge">
+            <i class="fa-solid fa-flag"></i> New Report
+        </div>
+        <h2>Report an Issue 🛠️</h2>
+        <p>Quickly report campus problems and help maintain a better environment for everyone.</p>
+
+        <form action="php/report_issue.php" method="POST" enctype="multipart/form-data" onsubmit="return submitIssue()">
+
+            <div class="field-group">
+                <label>Location</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <select name="location" id="location" required>
+                        <option value="">Select Location</option>
+                        <option value="canteen">Canteen</option>
+                        <option value="library">Library</option>
+                        <option value="hostel">Hostel</option>
+                        <option value="classroom">Classroom</option>
+                        <option value="washroom">Washroom</option>
+                        <option value="lab">Lab</option>
+                        <option value="transport">Transport</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Category</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-tag"></i>
+                    <select name="category" id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Cleaning">Cleaning</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Water">Water</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="IT / Technical">IT / Technical</option>
+                        <option value="Safety">Safety</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Description</label>
+                <div class="input-wrap" style="align-items:flex-start;">
+                    <textarea name="description" id="description" placeholder="Describe the issue in detail..." required></textarea>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Upload Photo 📷</label>
+                <div class="input-wrap">
+                    <input type="file" name="issueImage" id="issueImage" class="file-input" accept="image/*">
+                </div>
+                <div class="preview-container" id="previewContainer">
+                    <img id="previewImage" src="" alt="Preview">
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Submit Issue
+                </button>
+                <a href="dashboard.html" class="go-back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="js/script.js"></script>
+<script>
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursorFollower');
+document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => { follower.style.left = e.clientX + 'px'; follower.style.top = e.clientY + 'px'; }, 80);
+});
+
+const params = new URLSearchParams(window.location.search);
+const locationParam = params.get('location');
+if (locationParam) document.getElementById('location').value = locationParam;
+
+const issueImage = document.getElementById('issueImage');
+const previewContainer = document.getElementById('previewContainer');
+const previewImage = document.getElementById('previewImage');
+issueImage.addEventListener('change', function() {
+    const file = this.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = e => {
+            previewImage.src = e.target.result;
+            previewContainer.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+</body>
+</html>
